@@ -3476,8 +3476,10 @@ better spent showing the buffer."
     (let* ((format "<[%b %-d, %Y]>")
            (org-time-stamp-formats (cons format format))
            (org-read-date-prefer-future nil)
-           (default-date (shou/default-date-from-firefox))
-           (time (org-read-date arg 'totime nil nil nil default-date)))
+           (date-string (shou/default-date-from-firefox))
+           ;; Convert "Sep 20, 2022" to a time value.  Nil means today.
+           (default-time (and date-string (org-read-date nil 'totime date-string)))
+           (time (org-read-date arg 'totime nil nil default-time)))
       (org-insert-time-stamp time t 'inactive)))
   )
 #+end_src
